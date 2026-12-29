@@ -28,10 +28,11 @@ advice.
   has a raw p below 0.05 (ERC on the 49 industries, CAD), about what chance gives.
 - **The risk models were tested too (§8).** Of four one-day VaR methods, only filtered
   historical simulation (on a 500- or a 1000-day window) gets the 95% exceptions at the right
-  rate and without clustering, in all 6 series; every series is in the Basel green zone. In
-  the USD stress replays, minimum variance's final holdings lost least in the 2008 crisis and
-  the 2022 rate shock (−26.5% and −0.4%, against 1/N's −30.3% and −10.5%), and about as much
-  as 1/N in the COVID crash.
+  rate and without clustering, in all 6 series. Every series is in the Basel green zone over
+  the last 250 days of the holdout, but none stays there throughout. In the USD stress
+  replays, minimum variance's final holdings lost least in the 2008 crisis and the 2022 rate
+  shock (−26.5% and −0.4%, against 1/N's −30.3% and −10.5%), and about as much as 1/N in the
+  COVID crash.
 
 ## 2. Question and pre-registration
 
@@ -171,7 +172,7 @@ Holdout, net of costs, daily metrics except where marked (Sharpe and CEQ are mon
   and it traded six times as much as 1/N, though at 5 bp that cost only about 9 bp a year.
 - **ERC stayed close to 1/N.** Across twelve industry portfolios of similar risk its weights
   stay near equal.
-- **The CAD view gained from the currency.** The USD rose about 39% against the CAD over the
+- **The CAD view gained from the currency.** The USD rose about 38% against the CAD over the
   holdout: $1 in 1/N grew to $6.49 in USD and $8.99 in CAD. The CAD view's slightly lower
   volatility fits the US dollar's tendency to rise when US equities fall.
 - **All three lagged the cap-weighted US market.** Their information ratios are −0.36 to −0.45,
@@ -245,11 +246,18 @@ is:
 | Filtered historical, 1000 days | 4.7-5.1% | 6 of 6 | 6 of 6 | 1.0-1.2% | 6 of 6 | 1 of 6 |
 
 - **Filtered historical simulation is the only model whose 95% exceptions arrive at the right
-  rate and without clustering,** as on dev.
+  rate and without clustering.** On dev it also got the rate right, but its 95% exceptions
+  clustered in all 6 series (independence p below 0.001).
 - **At 99%,** the normal model fails Kupiec's test in every series, and clustering is the
   rule: only filtered historical simulation on 1000 days passes conditional coverage, in 1 of
   6 series.
-- **Every series is in the Basel green zone.**
+- **Every series is in the Basel green zone over the last 250 days of the holdout, but none
+  stays there throughout.** Over all the holdout's 250-day windows, at 99%:
+  - the normal model is in the red zone in 7-28% of them, depending on the series, with up to
+    20 exceptions in 250 days;
+  - the historical model is in the red zone in 0-9%;
+  - Cornish-Fisher and filtered historical simulation are never in the red zone, but are in
+    the yellow zone in 9-22%.
 
 **Stress** (PLAN.md §10):
 - **The replay** holds the HOLDOUT_END portfolio through each historical window (buy and
@@ -280,8 +288,10 @@ registered comparison. The P&L is ± one standard error.
 | Shock | 1/N | Minimum variance | ERC |
 |---|---|---|---|
 | US market −20% (USD view) | −18.8% ± 0.3 | −17.4% ± 0.5 | −18.1% ± 0.4 |
+| Momentum factor −35% (USD view) | +1.7% ± 0.5 | +2.0% ± 0.6 | +2.0% ± 0.5 |
 | Canadian 10-year +200 bp (CAD view) | −0.9% ± 0.5 | −1.9% ± 0.5 | −1.1% ± 0.5 |
 | CAD +10% (CAD view) | −8.4% ± 0.2 | −7.9% ± 0.3 | −8.1% ± 0.2 |
+| CAD −10% (CAD view) | +10.2% ± 0.2 | +9.6% ± 0.3 | +9.9% ± 0.3 |
 
 - **Market betas are a little lower on the holdout than over 2001-2010:** 1/N −18.8%
   against −19.9% for the same shock, and minimum variance −17.4% against −19.0%.
@@ -356,6 +366,13 @@ The table gives the annual Sharpe difference against 1/N, with the raw p in brac
     holdout rerun.
   - The study module is byte-identical to the tag.
   - The manifest's robustness record lists the changed files.
+- **Corrected on 2026-12-29, after publication.** No result, test or data changed.
+  - This report and the README said that every series is in the Basel green zone, without
+    saying that this covers only the last 250 days.
+  - §8 said that filtered historical simulation's 95% exceptions were unclustered on dev too.
+    They were clustered.
+  - §8 left out two registered shocks, momentum −35% and CAD −10%.
+  - §6 gave the USD's rise as 39%. It is 38.495%, which rounds to 38%.
 
 ## 11. Limitations
 
