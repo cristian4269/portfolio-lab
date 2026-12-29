@@ -19,6 +19,9 @@
     }
   },
   "updateContentCommand": "pip3 install --user -r app/requirements.txt && echo '✅ Packages installed and Requirements met'",
+  // CORS and XSRF protection are off only here: a Codespace serves the app through GitHub's
+  // port-forwarding proxy, on another origin, which Streamlit would otherwise refuse. The
+  // deployed app does not use this file and keeps both on, Streamlit's default.
   "postAttachCommand": {
     "server": "streamlit run app/streamlit_app.py --server.enableCORS false --server.enableXsrfProtection false"
   },

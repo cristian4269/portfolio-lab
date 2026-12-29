@@ -19,6 +19,15 @@ Running log of decisions, data quirks and findings. Newest first.
     cached `bt.report` call, about 0.5 s;
   - a test holds the table to REPORT §8 on the committed bundle (1/N, USD).
 - README screenshots retaken with the new header.
+- **PR 3** (F12, F19, F27, F13, F10's version bump):
+  - the coverage gate is 99 (measured: 99.96, one line missed), and the README states it;
+  - CI runs on pull requests and `main` only, so a branch with no pull request gets no run; a
+    newer push cancels a pull request's older run;
+  - a second job installs `app/requirements.txt` with pip in a clean environment and runs the
+    AppTests, as the deploy does;
+  - `CITATION.cff`; a comment on the devcontainer's CORS and XSRF flags;
+  - version 1.0.0, kept the same in four files by a test. The manifest's recorded runs keep
+    0.1.0, the version they ran on. The tag and the release come with PR 4.
 
 ## 2026-10-12: step 10, session 1 (recruiter polish: audit, PR 1)
 
