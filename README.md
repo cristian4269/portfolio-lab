@@ -38,8 +38,9 @@ Holdout: January 2011 to August 2026, 188 months, run once. Details in
 4. **Only filtered historical simulation forecasts the 95% VaR well.** Of four one-day VaR
    methods, it alone (on a 500- or a 1000-day window) gets the 95% exceptions at the right
    rate and without clustering, in all 6 series (three portfolios, two currency views). At 99% no method passes Christoffersen's
-   conditional coverage test in more than 1 of 6 series, though every series stays in the
-   Basel green zone ([REPORT §8](research/REPORT.md#8-risk-model-validation-var-backtests-and-stress)).
+   conditional coverage test in more than 1 of 6 series. Every series ends the holdout in the
+   Basel green zone (its last 250 days), but none stays there throughout
+   ([REPORT §8](research/REPORT.md#8-risk-model-validation-var-backtests-and-stress)).
 
 ## What this demonstrates
 
