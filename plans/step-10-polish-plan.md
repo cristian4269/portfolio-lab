@@ -1,8 +1,8 @@
 # Step 10 plan: polish for quant research and risk recruiters
 
-**Status: APPROVED 2026-10-12: all four PRs, in order. PR 1 in progress.** Phase 1 was a
-read-only audit of every surface. The product-owner agent ranked the findings, and the main
-session checked its corrections.
+**Status: APPROVED 2026-10-12: all four PRs, in order. PR 1 merged 2026-10-12 (#15); PR 2 in
+progress.** Phase 1 was a read-only audit of every surface. The product-owner agent ranked the
+findings, and the main session checked its corrections.
 
 **Given by the owner (2026-10-12):** all four PRs in order; the byline "Cristian Ciorba,
 Finance student at HEC Montréal", with a LinkedIn link.

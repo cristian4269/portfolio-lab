@@ -2,6 +2,24 @@
 
 Running log of decisions, data quirks and findings. Newest first.
 
+## 2026-12-29: step 10, session 2 (audit corrections, PR 2)
+
+- **An audit of the whole project** reran every stage from fresh downloads. The French files
+  are now the 202610 vintage, so numbers move a little (the largest primary change: minimum
+  variance in CAD, -0.026 to -0.034). No conclusion changes.
+  - **The frozen 202608 files are not in the repo and the source has replaced them,** so only
+    a kept copy of the cache reproduces the recorded numbers exactly.
+- **Text corrected** in the README and REPORT (PR #16): the Basel zone covers only the last 250
+  days, FHS's 95% exceptions did cluster on dev, two registered shocks were missing from §8's
+  table, and the USD's rise is 38%. Listed in REPORT's Revisions.
+- **PR 2** (F01, F15, F14):
+  - a row under the title links to the author, the code and the report; About and the
+    registered panel link too, with PLAN.md at the tag;
+  - the Risk tab opens with every VaR model at 95% and 99%. The defaults are unchanged. One
+    cached `bt.report` call, about 0.5 s;
+  - a test holds the table to REPORT §8 on the committed bundle (1/N, USD).
+- README screenshots retaken with the new header.
+
 ## 2026-10-12: step 10, session 1 (recruiter polish: audit, PR 1)
 
 - **Audit** `plans/step-10-polish-plan.md`: read only, 31 findings ranked by the

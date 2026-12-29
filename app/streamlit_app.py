@@ -22,10 +22,15 @@ from portfolio_lab import dashboard as db
 from portfolio_lab import study
 from portfolio_lab.config import HOLDOUT_START
 from portfolio_lab.report.palette import INDUSTRY_NAMES, Theme
+from portfolio_lab.risk import backtest as bt
 from portfolio_lab.risk import var
 from portfolio_lab.stress import historical as hs
 
 DATA_ENV = "PORTFOLIO_LAB_APP_DATA"
+REPO = "https://github.com/cristian4269/portfolio-lab"
+REPORT = f"{REPO}/blob/main/research/REPORT.md"
+PLAN = f"{REPO}/blob/prereg-v1/research/PLAN.md"  # as frozen by the tag
+AUTHOR = "[Cristian Ciorba](https://www.linkedin.com/in/cristian-ciorba-6a70b0381)"
 VIEWS = {"USD": "USD", "CAD": "CAD", "CAD_HEDGED": "CAD hedged"}
 VIEW_NAMES = {
     "USD": "USD investor",
@@ -34,6 +39,7 @@ VIEW_NAMES = {
 }
 BENCHMARK_LABELS = {db.MARKET: "Market", study.BENCHMARK: "1/N"}
 BENCHMARK_NAMES = {db.MARKET: "Fama-French market", study.BENCHMARK: "1/N"}
+TEST_SIZE = 0.05  # REPORT §8 counts a model as passing a test at 5%
 CACHE = {"max_entries": 32, "ttl": 3600}  # a bounded cache: the host has little memory
 TOP_HOLDINGS = 7  # the palette's adjacent-pair slots; the rest fold into one neutral band
 METHODS = {
@@ -148,6 +154,16 @@ def var_backtest(
     return db.var_backtest(series, method=method, level=level, start=start, end=end)
 
 
+@st.cache_data(show_spinner="Comparing the VaR models", **CACHE)
+def var_comparison(
+    folder: str, view: str, name: str, cost: float, start: pd.Timestamp, end: pd.Timestamp
+) -> pd.DataFrame:
+    """Every model's backtest at every level (`backtest.report`), on the days `var_backtest`
+    uses: nothing after `end` is read."""
+    series = nets(folder, view, cost)[name]
+    return bt.report(series.loc[series.index <= end], window=study.VAR_WINDOW, start=start)
+
+
 @st.cache_data(show_spinner="Estimating the betas", **CACHE)
 def betas(
     folder: str,
@@ -249,7 +265,7 @@ def registered(b: db.Bundle, c: Choice) -> None:
                 f"Holdout {pd.Timestamp(HOLDOUT_START):%b %Y} to "
                 f"{pd.Timestamp(str(b.design['value']['end'])):%b %Y} "
                 f"({int(rows['months'].iloc[0])} months), {b.design['value']['cost_bps']} bp per "
-                "side, pre-registered in research/PLAN.md."
+                f"side, pre-registered in [research/PLAN.md]({PLAN})."
             )
         if c.view not in study.TESTED_VIEWS:
             st.caption(
@@ -328,6 +344,7 @@ def holdings_section(b: db.Bundle, c: Choice) -> None:
 
 def risk_tab(c: Choice) -> None:
     name = st.selectbox("Strategy", c.charted, format_func=db.display_name, key="risk_strategy")
+    compared = st.container()  # above the model control, filled once the dates are known to work
     method = st.segmented_control(
         "Method",
         list(METHODS),
@@ -341,6 +358,8 @@ def risk_tab(c: Choice) -> None:
     except ValueError as err:
         st.info(f"Choose later months: {err}.")
         return
+    with compared:
+        comparison_section(c, name)
     level = f"{c.level:.0%}"
     st.subheader(f"One-day {level} VaR, from the last {study.VAR_WINDOW} days")
     one, two, three, four = st.columns(4)
@@ -365,6 +384,43 @@ def risk_tab(c: Choice) -> None:
     st.markdown(
         f"On {path.index[-1].date()}, the {level} VaR was **{last['var']:.2%}** of the "
         f"portfolio, and the expected shortfall beyond it **{last['es']:.2%}**."
+    )
+
+
+def comparison_section(c: Choice, name: str) -> None:
+    """Every VaR model at both levels, so the default model at one level is not read alone."""
+    table = var_comparison(c.folder, c.view, name, c.cost, c.start, c.end)
+    st.subheader("The four VaR models compared")
+    passing = []
+    for level, rows in table.groupby(level="level"):
+        good = rows.index.get_level_values("method")[rows["cc_p"] > TEST_SIZE]
+        passing.append(f"At {level:.0%}: {', '.join(METHODS[m] for m in good) or 'none'}.")
+    st.markdown("**Models that pass conditional coverage at 5%.** " + " ".join(passing))
+    levels = table.index.get_level_values("level")
+    numbers(
+        pd.DataFrame(
+            {
+                "VaR level": [f"{x:.0%}" for x in levels],
+                "Model": [METHODS[m] for m in table.index.get_level_values("method")],
+                "Exceptions": table["exceptions"].to_numpy(),
+                "Expected": table["expected"].to_numpy(),
+                "Kupiec p (exact)": table["kupiec_exact_p"].to_numpy(),
+                "Independence p": table["independence_p"].to_numpy(),
+                "Conditional coverage p": table["cc_p"].to_numpy(),
+                "Basel, last 250 days": [
+                    z if isinstance(z, str) else "n/a" for z in table["basel"]
+                ],
+            }
+        ),
+        {"Exceptions": "%d", "Expected": "%.0f"}
+        | dict.fromkeys(("Kupiec p (exact)", "Independence p", "Conditional coverage p"), "%.3f"),
+        hide_index=True,
+    )
+    st.caption(
+        f"Descriptive, for {db.display_name(name)} at the current settings; the study's six "
+        f"series are in [REPORT §8]({REPORT}#8-risk-model-validation-var-backtests-and-stress). "
+        "A p below 0.05 rejects the model. The Basel zone is defined at 99% only, and covers "
+        "only the last 250 days."
     )
 
 
@@ -524,14 +580,16 @@ def about_tab(b: db.Bundle) -> None:
         "1/N after transaction costs, out of sample, for a USD investor and a Canadian investor "
         "who holds the same assets unhedged or hedged.\n\n"
         "- **Pre-registered.** The tests, the estimator rule and the holdout (January 2011 to "
-        "August 2026) were fixed in research/PLAN.md, tagged before any holdout number existed. "
-        "The holdout ran once.\n"
+        f"August 2026) were fixed in [research/PLAN.md]({PLAN}), tagged before any holdout "
+        "number existed. The holdout ran once.\n"
         "- **Backtest.** Monthly rebalancing on the last trading day, traded at the next close, "
         "5 bp per side by default. Covariances use Ledoit-Wolf shrinkage over 252 days.\n"
         "- **Test.** Ledoit and Wolf's (2008) bootstrap of the Sharpe ratio difference against "
         "1/N, with Holm's correction over the four primary tests.\n"
         "- **Everything outside the registered panel is descriptive.** Other dates, costs and "
-        "strategies show what happened, not what the test found."
+        "strategies show what happened, not what the test found.\n\n"
+        f"By {AUTHOR}, Finance student at HEC Montréal. The full results are in the "
+        f"[report]({REPORT}), and the code is [on GitHub]({REPO})."
     )
     st.subheader("Data")
     st.markdown(
@@ -548,8 +606,7 @@ def about_tab(b: db.Bundle) -> None:
     design = b.design["value"]
     st.caption(
         f"Data through {design['end']}; {design['strategies']} strategies; primary estimator "
-        f"{design['estimator']}. Source code: the portfolio-lab repository. A research "
-        "exercise, not investment advice."
+        f"{design['estimator']}. A research exercise, not investment advice."
     )
 
 
@@ -636,6 +693,7 @@ def main() -> None:
 
     st.caption("portfolio-lab · a replication of DeMiguel, Garlappi and Uppal (2009)")
     st.title("Optimal versus naive diversification")
+    st.markdown(f"By {AUTHOR} · [Code]({REPO}) · [Report]({REPORT})")
     st.markdown(
         f"Do {len(b.strategies) - 1} long-only strategies built from the 12 Fama-French "
         "industries beat an equal split (1/N) after costs, for a US and a Canadian investor? "

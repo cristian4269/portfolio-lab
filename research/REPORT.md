@@ -3,7 +3,7 @@
 **Cristian Ciorba**, Finance student at HEC Montréal
 ([LinkedIn](https://www.linkedin.com/in/cristian-ciorba-6a70b0381)). Built with Claude Code, an
 AI coding assistant ([how](../README.md#how-it-was-built)). Written 2026-10-11, last revised
-2026-10-12 ([Revisions](#revisions)).
+2026-12-29 ([Revisions](#revisions)).
 
 **Pre-registered** in [`research/PLAN.md`](PLAN.md), frozen at the tag `prereg-v1` (commit
 `317d4c4`) before any holdout number existed. **Holdout:** January 2011 to August 2026, 188
@@ -366,13 +366,6 @@ The table gives the annual Sharpe difference against 1/N, with the raw p in brac
     holdout rerun.
   - The study module is byte-identical to the tag.
   - The manifest's robustness record lists the changed files.
-- **Corrected on 2026-12-29, after publication.** No result, test or data changed.
-  - This report and the README said that every series is in the Basel green zone, without
-    saying that this covers only the last 250 days.
-  - §8 said that filtered historical simulation's 95% exceptions were unclustered on dev too.
-    They were clustered.
-  - §8 left out two registered shocks, momentum −35% and CAD −10%.
-  - §6 gave the USD's rise as 39%. It is 38.495%, which rounds to 38%.
 
 ## 11. Limitations
 
@@ -434,6 +427,14 @@ uv run portfolio-lab figures                       # research/figures/
   differences in risk-adjusted returns say nothing certain about future ones.
 
 ## Revisions
+
+**2026-12-29.** Corrections to the text: no result, test or data changed.
+- §1 and §8 (and the README): every series was said to be in the Basel green zone, without
+  saying that this covers only the last 250 days. §8 now gives the shares over all windows.
+- §8: filtered historical simulation's 95% exceptions were said to be unclustered on dev too.
+  They were clustered.
+- §8: the shock table left out two registered shocks, momentum −35% and CAD −10%.
+- §6: the USD's rise was given as 39%. It is 38.495%, which rounds to 38%.
 
 **2026-10-12, after publication.** Wording only: no result changed. Every result added (in
 §1) repeats one from §8; §4's count spells out the strategy total.
