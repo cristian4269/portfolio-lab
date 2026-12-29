@@ -28,6 +28,13 @@ Running log of decisions, data quirks and findings. Newest first.
   - `CITATION.cff`; a comment on the devcontainer's CORS and XSRF flags;
   - version 1.0.0, kept the same in four files by a test. The manifest's recorded runs keep
     0.1.0, the version they ran on. The tag and the release come with PR 4.
+- **PR 4** (F23): the two-page note, `docs/research-note.html`, printed to PDF with headless
+  Chromium (the command is in the file). It uses REPORT §1, §5 and §8 plus method and limits in
+  words. `tests/test_note.py` checks every table row and number against REPORT.md; it does not
+  read the PDF, so reprint after an edit.
+  - F24 (a worked example) is skipped, as the plan allows. Still open: the `v1.0.0` tag and
+    release (after the merge), F11 (the About line and topics) and F09 (the social preview).
+- `CITATION.cff`'s reference checked on RePEc: volume 22, issue 5, pages 1915-1953.
 
 ## 2026-10-12: step 10, session 1 (recruiter polish: audit, PR 1)
 

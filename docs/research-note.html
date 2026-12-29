@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<!-- The source of docs/research-note.pdf. Every number repeats research/REPORT.md
+     (tests/test_note.py checks this file against it). To rebuild the PDF, from the repo root:
+       chromium --headless --no-pdf-header-footer \
+         --print-to-pdf=docs/research-note.pdf docs/research-note.html
+     The fonts are Source Serif 4 and Source Sans 3 (SIL Open Font License); without them the
+     fallbacks change the line breaks, so check that it still fits two pages. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Optimal versus naive diversification for a Canadian investor</title>
+<meta name="author" content="Cristian Ciorba">
+<style>
+@page { size: letter; margin: 0.7in 0.8in 0.6in; }
+* { box-sizing: border-box; }
+body { margin: 0; color: #0b0b0b; font: 400 9.6pt/1.42 "Source Sans 3", "Segoe UI", Arial, sans-serif; }
+h1, h2 { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; text-wrap: balance; }
+h1 { font-size: 20pt; line-height: 1.15; margin: 0 0 4pt; }
+h2 { font-size: 12.5pt; line-height: 1.2; margin: 13pt 0 4pt; }
+p { margin: 0 0 6pt; }
+a { color: #1f5fae; text-decoration: none; }
+.sub { color: #52514e; margin-bottom: 3pt; }
+.by { margin-bottom: 10pt; padding-bottom: 8pt; border-bottom: 0.75pt solid #c3c2b7; }
+.answer { font: 400 12pt/1.4 "Source Serif 4", Georgia, serif; margin-bottom: 7pt; }
+table { width: 100%; border-collapse: collapse; margin: 5pt 0 8pt; font-variant-numeric: tabular-nums; font-size: 9pt; }
+th { font-weight: 600; color: #52514e; border-bottom: 0.75pt solid #898781; vertical-align: bottom; }
+th, td { text-align: right; padding: 2.4pt 0 2.4pt 9pt; }
+td { border-bottom: 0.5pt solid #e1e0d9; }
+th.t, td.t { text-align: left; padding-left: 0; }
+.note { font-size: 8.6pt; color: #52514e; }
+.page2 { break-before: page; }
+.page2 h2:first-child { margin-top: 0; }
+svg { display: block; width: 88%; margin: 6pt auto 2pt; font-family: "Source Sans 3", Arial, sans-serif; }
+.grid { stroke: #e1e0d9; } .zero { stroke: #898781; }
+.tick { font-size: 10px; fill: #52514e; } .name { font-size: 11px; fill: #0b0b0b; }
+.ci { stroke-width: 2; } line.mv { stroke: #eb6834; } circle.mv { fill: #eb6834; }
+line.erc { stroke: #1baf7a; } circle.erc { fill: #1baf7a; }
+.end { margin-top: 11pt; padding-top: 7pt; border-top: 0.75pt solid #c3c2b7; }
+</style>
+</head>
+<body>
+<section>
+<h1>Optimal versus naive diversification for a Canadian investor</h1>
+<p class="sub">A pre-registered replication and extension of DeMiguel, Garlappi and Uppal (2009), with risk-model validation</p>
+<p class="by"><b>Cristian Ciorba</b>, Finance student at HEC Montréal ·
+<a href="https://www.linkedin.com/in/cristian-ciorba-6a70b0381">LinkedIn</a> ·
+<a href="https://github.com/cristian4269/portfolio-lab">Code</a> ·
+<a href="https://portfolio-lab-demo.streamlit.app/">Live dashboard</a></p>
+
+<p class="answer">Do long-only minimum variance and equal risk contribution (ERC) portfolios beat a
+naive equal split (1/N) after costs, out of sample? Not detectably. None of the four
+<span style="white-space: nowrap">pre-registered</span> tests rejects, and every Holm-adjusted p-value is 1.00.</p>
+
+<h2>The study</h2>
+<p><b>What was tested.</b> Two strategies on 12 US industry portfolios, each against 1/N, for a USD
+investor and for a Canadian investor who holds the same assets unhedged. Portfolios are
+rebalanced monthly on a 252-day window, traded at the next close, and pay 5 bp per side.</p>
+<p><b>Fixed in advance.</b> The hypotheses, the test and the holdout (January 2011 to August 2026,
+188 months) were frozen in a public plan at the git tag <b>prereg-v1</b>, before any holdout
+number existed. The holdout then ran once, on 2026-10-11, on code identical to the tag.</p>
+<p><b>The test.</b> Ledoit and Wolf's (2008) studentized block bootstrap of the difference in Sharpe
+ratios, on monthly net excess returns, with Holm's correction over the four tests.</p>
+
+<h2>No test detects a difference</h2>
+<svg viewBox="0 0 570 132" role="img" aria-label="The four pre-registered differences in annual Sharpe ratio against 1/N with their 95% intervals. Every interval contains zero.">
+<line x1="150.0" x2="150.0" y1="4" y2="98" class="grid"/><text x="150.0" y="112" text-anchor="middle" class="tick">−0.4</text>
+<line x1="250.0" x2="250.0" y1="4" y2="98" class="grid"/><text x="250.0" y="112" text-anchor="middle" class="tick">−0.2</text>
+<line x1="350.0" x2="350.0" y1="4" y2="98" class="zero"/><text x="350.0" y="112" text-anchor="middle" class="tick">0</text>
+<line x1="450.0" x2="450.0" y1="4" y2="98" class="grid"/><text x="450.0" y="112" text-anchor="middle" class="tick">+0.2</text>
+<line x1="550.0" x2="550.0" y1="4" y2="98" class="grid"/><text x="550.0" y="112" text-anchor="middle" class="tick">+0.4</text>
+<text x="138" y="19.5" text-anchor="end" class="name">Minimum variance, USD</text><line x1="192.5" x2="467.0" y1="16" y2="16" class="ci mv"/><circle cx="329.5" cy="16" r="4" class="mv"/>
+<text x="138" y="42.5" text-anchor="end" class="name">Minimum variance, CAD</text><line x1="170.0" x2="504.5" y1="39" y2="39" class="ci mv"/><circle cx="337.0" cy="39" r="4" class="mv"/>
+<text x="138" y="65.5" text-anchor="end" class="name">ERC, USD</text><line x1="314.5" x2="397.0" y1="62" y2="62" class="ci erc"/><circle cx="356.0" cy="62" r="4" class="erc"/>
+<text x="138" y="88.5" text-anchor="end" class="name">ERC, CAD</text><line x1="318.0" x2="411.0" y1="85" y2="85" class="ci erc"/><circle cx="364.5" cy="85" r="4" class="erc"/>
+<text x="350" y="128" text-anchor="middle" class="tick">Annual Sharpe ratio difference against 1/N, with its 95% interval</text></svg>
+<table>
+<thead><tr><th class="t">Pair vs 1/N</th><th class="t">View</th><th>Sharpe difference</th><th>95% CI</th><th>p</th><th>Holm p</th></tr></thead>
+<tbody>
+<tr><td class="t">Minimum variance</td><td class="t">USD</td><td>−0.041</td><td>[−0.315, 0.234]</td><td>0.77</td><td>1.00</td></tr>
+<tr><td class="t">Minimum variance</td><td class="t">CAD</td><td>−0.026</td><td>[−0.360, 0.309]</td><td>0.88</td><td>1.00</td></tr>
+<tr><td class="t">ERC</td><td class="t">USD</td><td>+0.012</td><td>[−0.071, 0.094]</td><td>0.79</td><td>1.00</td></tr>
+<tr><td class="t">ERC</td><td class="t">CAD</td><td>+0.029</td><td>[−0.064, 0.122]</td><td>0.54</td><td>1.00</td></tr>
+</tbody></table>
+<p><b>Minimum variance did what it is built for.</b> It cut volatility from 16.7% to 13.8% (USD) and
+the worst drawdown from −36.7% to −32.7%. Its lower return cancelled that gain in Sharpe terms.</p>
+<p><b>A null was the expected outcome.</b> Over 188 months the tests detect only annual Sharpe
+differences of about 0.4-0.5 for minimum variance and about 0.12 for ERC. The result does not
+show that the strategies are equal.</p>
+<p><b>The ERC tests were half as strong as planned.</b> The plan stated a detectable difference of
+0.057 (USD), from the earlier data used to design the study. On the holdout, ERC's difference with
+1/N varied about twice as much, so the realized figure is 0.117. The minimum variance tests came
+out a little stronger than planned: 0.39 against 0.48.</p>
+</section>
+
+<section class="page2">
+<h2>Only one risk model forecasts the 95% loss limit well</h2>
+<p>Four one-day value-at-risk (VaR) models, one of them on two window lengths, were backtested on
+the holdout for 1/N and both strategies in both currency views: 6 series of 3938 days. The table
+counts the series that pass each test at 5%. Kupiec's test asks whether exceptions come at the
+right rate; conditional coverage asks that and whether they cluster.</p>
+<table>
+<thead><tr><th class="t">Method</th><th>Exception rate, 95%</th><th>Kupiec</th><th>Cond. coverage</th><th>Exception rate, 99%</th><th>Kupiec</th><th>Cond. coverage</th></tr></thead>
+<tbody>
+<tr><td class="t">Historical</td><td>4.8-5.0%</td><td>6 of 6</td><td>1 of 6</td><td>1.3-1.5%</td><td>2 of 6</td><td>0 of 6</td></tr>
+<tr><td class="t">Normal</td><td>4.3-4.8%</td><td>5 of 6</td><td>0 of 6</td><td>1.6-2.3%</td><td>0 of 6</td><td>0 of 6</td></tr>
+<tr><td class="t">Cornish-Fisher</td><td>4.2-5.0%</td><td>5 of 6</td><td>0 of 6</td><td>0.7-1.0%</td><td>6 of 6</td><td>0 of 6</td></tr>
+<tr><td class="t">Filtered historical (EWMA 0.94)</td><td>5.0-5.2%</td><td>6 of 6</td><td>6 of 6</td><td>1.1-1.2%</td><td>6 of 6</td><td>0 of 6</td></tr>
+<tr><td class="t">Filtered historical, 1000 days</td><td>4.7-5.1%</td><td>6 of 6</td><td>6 of 6</td><td>1.0-1.2%</td><td>6 of 6</td><td>1 of 6</td></tr>
+</tbody></table>
+<p><b>At 95%,</b> only filtered historical simulation gets the right rate without clustering, in all
+6 series. On the design data it also got the rate right, but its exceptions clustered.</p>
+<p><b>At 99%,</b> no model passes conditional coverage in more than 1 of 6 series, and the normal
+model fails Kupiec's test in every one.</p>
+<p><b>The Basel traffic light depends on when you look.</b> Every series is in the green zone over
+the last 250 days of the holdout, but none stays there throughout. Over all 250-day windows, the
+normal model is in the red zone in 7-28% of them, depending on the series; Cornish-Fisher and
+filtered historical simulation are never in the red zone.</p>
+
+<h2>Minimum variance held up better in 2008 and 2022</h2>
+<table>
+<thead><tr><th class="t">Scenario, USD</th><th>1/N</th><th>Minimum variance</th><th>ERC</th></tr></thead>
+<tbody>
+<tr><td class="t">GFC, 2008-09-01 to 11-30</td><td>−30.3% (−30.4%)</td><td>−26.5% (−22.1%)</td><td>−28.6% (−29.2%)</td></tr>
+<tr><td class="t">COVID, 2020-02-19 to 03-23</td><td>−36.6% (−36.7%)</td><td>−36.1% (−32.6%)</td><td>−36.9% (−35.6%)</td></tr>
+<tr><td class="t">Rates, 2022</td><td>−10.5% (−12.8%)</td><td>−0.4% (−3.8%)</td><td>−3.9% (−10.4%)</td></tr>
+</tbody></table>
+<p class="note">Loss on the holdout's final holdings, bought before each window and held through it. In
+brackets, the loss each strategy actually had as it traded through the window.</p>
+<p>On its final holdings, minimum variance loses least in the 2008 crisis and the 2022 rate shock,
+and about as much as 1/N in the COVID crash.</p>
+
+<h2>What this does not show</h2>
+<p><b>Industry portfolios are not directly investable.</b> The 5 bp cost stands in for trading an ETF
+or a basket, with no market impact and no currency conversion cost.</p>
+<p><b>The holdout years were known history.</b> Pre-registration rules out tuning on these series, not
+knowing that 2011-2026 was a strong, technology-led US market.</p>
+<p><b>Expected shortfall is forecast but not backtested,</b> and the numbers hold for one frozen data
+vintage. The data providers revise their history.</p>
+
+<div class="end note">
+<p><b>How it was built.</b> With Claude Code, an AI coding assistant, which proposed the plans and wrote
+most of the code and tests. The author chose the design and approved every plan and the freeze.</p>
+<p><b>Sources.</b> Kenneth R. French Data Library; Federal Reserve H.10 via FRED; Statistics Canada;
+Bank of Canada. Terms are in the repository. Every number here comes from the
+<a href="https://github.com/cristian4269/portfolio-lab/blob/4ce1fe0/research/REPORT.md">full report</a>, as revised on 2026-12-29 (commit
+4ce1fe0). The <a href="https://github.com/cristian4269/portfolio-lab/blob/prereg-v1/research/PLAN.md">frozen plan</a> is public too. A research
+exercise on historical data, not investment advice.</p>
+</div>
+</section>
+</body>
+</html>
