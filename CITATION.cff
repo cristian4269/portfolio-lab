@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "portfolio-lab: optimal versus naive diversification for a Canadian investor"
+abstract: >-
+  A pre-registered replication and extension of DeMiguel, Garlappi and Uppal (2009): do
+  long-only minimum variance and equal risk contribution portfolios beat 1/N after costs, out
+  of sample, for a USD investor and for a Canadian investor? With value-at-risk backtests and
+  stress tests.
+authors:
+  - given-names: Cristian
+    family-names: Ciorba
+    affiliation: "HEC Montréal"
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/cristian4269/portfolio-lab"
+url: "https://portfolio-lab-demo.streamlit.app/"
+keywords:
+  - portfolio optimization
+  - pre-registration
+  - replication
+  - backtesting
+  - value-at-risk
+references:
+  - type: article
+    title: "Optimal versus naive diversification: How inefficient is the 1/N portfolio strategy?"
+    authors:
+      - given-names: Victor
+        family-names: DeMiguel
+      - given-names: Lorenzo
+        family-names: Garlappi
+      - given-names: Raman
+        family-names: Uppal
+    journal: "Review of Financial Studies"
+    volume: 22
+    issue: 5
+    start: 1915
+    end: 1953
+    year: 2009
+    doi: 10.1093/rfs/hhm075

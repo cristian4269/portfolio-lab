@@ -1,6 +1,6 @@
 [project]
 name = "portfolio-lab"
-version = "0.1.0"
+version = "1.0.0"
 description = "Build portfolios, backtest them honestly, and measure their risk, for USD and Canadian investors."
 readme = "README.md"
 license = "MIT"
@@ -77,6 +77,6 @@ source = ["portfolio_lab"]
 branch = true
 
 [tool.coverage.report]
-fail_under = 80
+fail_under = 99
 show_missing = true
 skip_covered = true

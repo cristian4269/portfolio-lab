@@ -191,9 +191,10 @@ uv run portfolio-lab figures                       # research/figures/
   [`research/results/manifest.json`](research/results/manifest.json) records every source's
   SHA-256, the commit and the package versions. Result tables are not committed, only the
   manifest and the figures.
-- **CI** runs ruff, mypy and pytest with coverage on every push, and checks that the
-  dashboard's deploy requirements (`app/requirements.txt`) match `uv.lock`
-  ([`ci.yml`](.github/workflows/ci.yml)).
+- **Tests and CI.** More than 1,500 tests cover over 99% of the package's lines and branches.
+  CI enforces that 99% on every pull request and on `main`, runs ruff and mypy, and checks
+  that the dashboard's deploy requirements (`app/requirements.txt`) match `uv.lock` and
+  install in a clean environment ([`ci.yml`](.github/workflows/ci.yml)).
 
 ## Project layout
 
