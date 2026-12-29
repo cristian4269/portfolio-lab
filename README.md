@@ -14,6 +14,7 @@ By **Cristian Ciorba**, Finance student at HEC Montréal ·
 
 **Live dashboard: [portfolio-lab-demo.streamlit.app](https://portfolio-lab-demo.streamlit.app/)**
 (free hosting: after 12 hours without a visit it sleeps, and the next visit wakes it).
+**In two pages: [the research note (PDF)](docs/research-note.pdf).**
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/dashboard-dark.png">
@@ -212,6 +213,7 @@ src/portfolio_lab/
   manifest.py    the results manifest (sources' SHA-256s, commit, versions)
   cli.py         the portfolio-lab command (reproduce, figures)
 app/             the Streamlit dashboard and its data bundle (app/data/)
+docs/            the two-page research note (HTML and PDF) and the README's screenshots
 research/        PLAN.md (pre-registration), REPORT.md (holdout report), figures/, results/
 tests/           the pytest suite
 plans/           the blueprint and a plan for each step
