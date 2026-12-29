@@ -1,4 +1,6 @@
 import importlib
+import re
+import tomllib
 from pathlib import Path
 
 import pytest
@@ -6,11 +8,18 @@ import pytest
 import portfolio_lab
 from portfolio_lab import cli, config
 
+ROOT = Path(__file__).resolve().parents[1]
 SUBPACKAGES = ["data", "construct", "backtest", "risk", "stress", "report"]
 
 
-def test_version():
-    assert portfolio_lab.__version__ == "0.1.0"
+def test_the_version_is_the_same_everywhere():
+    declared = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    version = declared["project"]["version"]
+    assert portfolio_lab.__version__ == version == "1.0.0"
+    lock = tomllib.loads((ROOT / "uv.lock").read_text(encoding="utf-8"))
+    assert [p["version"] for p in lock["package"] if p["name"] == "portfolio-lab"] == [version]
+    citation = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
+    assert re.findall(r"^version: (\S+)$", citation, flags=re.MULTILINE) == [version]
 
 
 @pytest.mark.parametrize("name", SUBPACKAGES)
@@ -43,4 +52,4 @@ def test_cli_version(capsys):
     with pytest.raises(SystemExit) as exc:
         cli.main(["--version"])
     assert exc.value.code == 0
-    assert "0.1.0" in capsys.readouterr().out
+    assert portfolio_lab.__version__ in capsys.readouterr().out
