@@ -3,4 +3,4 @@
 Historical research for education. Nothing here is investment advice.
 """
 
-__version__ = "0.1.0"
+__version__ = "1.0.0"
