@@ -21,6 +21,8 @@ Running log of decisions, data quirks and findings. Newest first.
   - `app/streamlit_app.py` is split: the page, `tabs.py`, `common.py` and `charts.py`.
 - **Fixed on the way:** the replay's caption said 5 bp though a replay has no costs; the crisis
   dates showed a time; the shocks showed code names.
+- **`CLAUDE.md`** tells a new session where the project stands, what is open and what must not
+  break.
 - **Gotcha:** Streamlit draws nothing of a layered chart if one layer has no rows (a VaR chart of
   months without an exception). `charts._layers` leaves such layers out.
 

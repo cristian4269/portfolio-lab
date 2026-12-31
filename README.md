@@ -226,7 +226,8 @@ plans/           the blueprint and a plan for each step
 ```
 
 The build process is public on purpose: [`plans/`](plans/) holds the blueprint and the plan
-for each step, and [NOTES.md](NOTES.md) the running log of decisions and findings.
+for each step, [NOTES.md](NOTES.md) the running log of decisions and findings, and
+[CLAUDE.md](CLAUDE.md) where the project stands.
 
 ## Data sources and licenses
 
