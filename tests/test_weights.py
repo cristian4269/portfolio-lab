@@ -341,6 +341,12 @@ def test_polishing_keeps_the_solver_weights_when_its_active_set_is_wrong(s, gues
     np.testing.assert_array_equal(wt._polish(a, np.array(guess), 1.0), guess)
 
 
+def test_polishing_rescales_the_weights_it_keeps():
+    a = UNCORRELATED / np.mean(np.diag(UNCORRELATED))
+    kept = wt._polish(a, np.array([0.45, 0.45, 0.0]), 1.0)  # the active set above, summing to 0.9
+    close(kept, [0.5, 0.5, 0.0])
+
+
 def test_a_solver_failure_raises(monkeypatch):
     def failing(*args, **kwargs):
         return OptimizeResult(success=False, message="Iteration limit reached", x=np.ones(3) / 3)

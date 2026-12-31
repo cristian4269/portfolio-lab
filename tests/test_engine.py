@@ -341,6 +341,15 @@ def test_a_portfolio_that_loses_everything_raises():
         bt.simulate(targets({"2001-01-31": [1.0, 0.0]}), r, cost_bps=5)
 
 
+def test_a_total_loss_names_its_day_in_a_later_holding_period():
+    r = pd.DataFrame(
+        [[np.nan, np.nan], [0.1, 0.0], [0.0, 0.1], [0.0, -1.0]], index=HAND_DAYS, columns=ASSETS
+    )
+    both = targets({"2001-01-31": [1.0, 0.0], str(HAND_DAYS[1].date()): [0.0, 1.0]})
+    with pytest.raises(ValueError, match=f"lost everything on {HAND_DAYS[3].date()}"):
+        bt.simulate(both, r, cost_bps=5)
+
+
 # --- simulate: inputs ---
 
 GOOD = targets({"2001-01-31": [0.5, 0.5], "2001-02-02": [1.0, 0.0]})

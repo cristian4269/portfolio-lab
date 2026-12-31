@@ -191,6 +191,14 @@ def test_apply_checks_the_terms_of_each_asset():
     assert got.index.get_level_values("asset").tolist() == ["u", "p", "q"]
 
 
+def test_a_standard_error_may_be_zero_but_not_negative():
+    exact = beta_table({"a": {"Mkt-RF": (0.9, 0.0), "Mom": (0.1, 0.0)}})
+    assert (hy.apply(exact, [hy.SHOCKS["market"]])["pnl_se"] == 0).all()
+    bad = beta_table({"a": {"Mkt-RF": (0.9, 0.0), "Mom": (0.1, -0.1)}})
+    with pytest.raises(ValueError, match=r"se must be >= 0, not at \('a', 'Mom'\)"):
+        hy.apply(bad, [hy.SHOCKS["market"]])
+
+
 def test_apply_needs_shocks():
     with pytest.raises(ValueError, match="at least one shock"):
         hy.apply(CAD_TABLE, [])
