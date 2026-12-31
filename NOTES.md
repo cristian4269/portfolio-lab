@@ -32,8 +32,11 @@ Running log of decisions, data quirks and findings. Newest first.
   Chromium (the command is in the file). It uses REPORT §1, §5 and §8 plus method and limits in
   words. `tests/test_note.py` checks every table row and number against REPORT.md; it does not
   read the PDF, so reprint after an edit.
-  - F24 (a worked example) is skipped, as the plan allows. Still open: the `v1.0.0` tag and
-    release (after the merge), F11 (the About line and topics) and F09 (the social preview).
+  - F24 (a worked example) is skipped, as the plan allows.
+- **`v1.0.0` released on 2026-12-31** (UTC), on b8feeb7, by the owner on GitHub: a Claude Code
+  cloud session may not publish releases or change repository settings.
+  - Left to the owner, all optional to the code: F11 (the About line and topics), F09 (the
+    social preview), F08 (the profile) and F28 (email privacy).
 - `CITATION.cff`'s reference checked on RePEc: volume 22, issue 5, pages 1915-1953.
 
 ## 2026-10-12: step 10, session 1 (recruiter polish: audit, PR 1)

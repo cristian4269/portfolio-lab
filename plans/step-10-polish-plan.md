@@ -1,9 +1,9 @@
 # Step 10 plan: polish for quant research and risk recruiters
 
-**Status: APPROVED 2026-10-12: all four PRs, in order. PR 1 merged 2026-10-12 (#15); PR 2
-merged 2026-12-29 (#17); PR 3 merged 2026-12-29 (#18); PR 4 in progress.** Phase 1 was a
-read-only audit of every surface. The product-owner agent ranked the findings, and the main
-session checked its corrections.
+**Status: DONE 2026-12-31. All four PRs merged (#15, #17, #18, #19) and `v1.0.0` released.**
+Approved 2026-10-12. The items left are the owner's, on GitHub: F11, F09, F08 and F28. Phase 1
+was a read-only audit of every surface. The product-owner agent ranked the findings, and the
+main session checked its corrections.
 
 **Given by the owner (2026-10-12):** all four PRs in order; the byline "Cristian Ciorba,
 Finance student at HEC Montréal", with a LinkedIn link.
