@@ -26,6 +26,7 @@ class Theme:
     axis: str
     series: tuple[str, ...]
     rest: str  # the folded band of the weights stack: a neutral, not a slot
+    diverging: tuple[str, str, str]  # a loss, nothing, a gain (the monthly heatmap)
 
 
 THEMES = {
@@ -38,6 +39,7 @@ THEMES = {
         axis="#c3c2b7",
         series=("#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#4a3aa7"),
         rest="#898781",
+        diverging=("#d9484a", "#efeeea", "#2a78d6"),
     ),
     "dark": Theme(
         surface="#1a1a19",
@@ -48,6 +50,7 @@ THEMES = {
         axis="#383835",
         series=("#3987e5", "#d95926", "#199e70", "#c98500", "#d55181", "#008300", "#9085e9"),
         rest="#898781",
+        diverging=("#d95555", "#383835", "#3987e5"),
     ),
 }
 
