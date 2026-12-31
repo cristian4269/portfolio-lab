@@ -296,6 +296,14 @@ def test_cash_against_its_own_rate_has_no_sharpe():
     assert math.isnan(m.sharpe(rf, rf, periods_per_year=252))
 
 
+def test_float_noise_is_judged_against_both_series():
+    # Two equal series: the noise left between them is small next to their sizes added up.
+    rf = daily([0.1, 0.2, 0.1, 0.2])
+    assert math.isnan(
+        m.sharpe(rf * (1 + 1e-15) + 1e-14 * daily([1, 0, 1, 0]), rf, periods_per_year=252)
+    )
+
+
 def test_no_period_below_rf_has_no_sortino():
     assert math.isnan(m.sortino(daily([0.01, 0.03, 0.02]), 0.0, periods_per_year=252))
 

@@ -1,8 +1,8 @@
 # The dashboard's Streamlit settings (app/streamlit_app.py). The surfaces and ink are the ones
 # the chart palette was validated against (src/portfolio_lab/report/palette.py).
 #
-# Direction: a research note. Serif headings (Source Serif, bundled with Streamlit), sans text,
-# quiet borders in the chart grid's tone, modest heading sizes for a tool used repeatedly.
+# Direction: a portfolio analytics tool. One sans family (IBM Plex Sans, SIL Open Font License,
+# served from app/static/), hairline cards, compact headings, and blue as the only accent.
 
 [browser]
 gatherUsageStats = false
@@ -10,11 +10,32 @@ gatherUsageStats = false
 [client]
 toolbarMode = "viewer"
 
+[server]
+enableStaticServing = true
+
 [theme]
-headingFont = "serif"
-headingFontSizes = ["2.1rem", "1.45rem", "1.2rem", "1.05rem", "1rem", "0.95rem"]
+font = "'IBM Plex Sans', sans-serif"
+headingFont = "'IBM Plex Sans', sans-serif"
+headingFontSizes = ["1.9rem", "1.35rem", "1.05rem", "1rem", "0.95rem", "0.9rem"]
 headingFontWeights = 600
+metricValueFontSize = "1.55rem"
+metricValueFontWeight = 600
 baseRadius = "0.5rem"
+
+[[theme.fontFaces]]
+family = "IBM Plex Sans"
+url = "app/static/ibm-plex-sans-latin-400-normal.woff2"
+weight = "400"
+
+[[theme.fontFaces]]
+family = "IBM Plex Sans"
+url = "app/static/ibm-plex-sans-latin-500-normal.woff2"
+weight = "500"
+
+[[theme.fontFaces]]
+family = "IBM Plex Sans"
+url = "app/static/ibm-plex-sans-latin-600-normal.woff2"
+weight = "600"
 
 [theme.light]
 primaryColor = "#2a78d6"

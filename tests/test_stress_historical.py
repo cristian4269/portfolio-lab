@@ -233,6 +233,16 @@ def test_window_refuses_a_hole_inside_the_window():
         hs.replay(weights(0.5, 0.5), view(frame(holed)), GFC)
 
 
+def test_the_hole_named_is_the_one_too_long_not_an_earlier_longest_closure():
+    gone = [
+        *pd.bdate_range("2008-09-16", "2008-09-19"),
+        *pd.bdate_range("2008-10-06", "2008-10-24"),
+    ]
+    holed = GFC_DAYS.drop(gone)  # 7 days from close to close, which is allowed, then 24
+    with pytest.raises(ValueError, match="2008-10-03 to 2008-10-27"):
+        hs.window(frame(holed), GFC)
+
+
 def test_a_hole_between_the_anchor_and_the_window_counts():
     holed = GFC_DAYS[(GFC_DAYS < "2008-08-26") | (GFC_DAYS > "2008-09-05")]
     with pytest.raises(ValueError, match="2008-08-25 to 2008-09-08"):

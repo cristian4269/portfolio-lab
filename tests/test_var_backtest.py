@@ -252,6 +252,11 @@ def test_basel_zones_over_trailing_years():
     assert zones.iloc[21] == "green"  # days 21-270 hold 30, 40, 50 and 270
 
 
+def test_exactly_a_year_has_one_basel_zone():
+    exc = spread(5, 250)
+    assert bt.basel_zones(exc, 0.99).to_dict() == {exc.index[-1]: "yellow"}
+
+
 def test_basel_zones_need_a_year_and_99():
     with pytest.raises(ValueError, match="250"):
         bt.basel_zones(spread(1, 249), 0.99)
