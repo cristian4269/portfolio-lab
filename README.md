@@ -18,7 +18,7 @@ By **Cristian Ciorba**, Finance student at HEC Montréal ·
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/dashboard-dark.png">
-  <img alt="The dashboard's Performance tab. A strip marking the registered result as run once and fixed shows a forest plot of the four pre-registered Sharpe differences against 1/N, each 95% interval crossing zero, beside the verdict that no registered test rejects. Below it, the growth of $1 net of costs for 1/N, minimum variance and equal risk contribution." src="docs/img/dashboard.png">
+  <img alt="The dashboard's Overview tab. Under the question and its answer, that no registered test rejects, five key figures compare minimum variance with 1/N, each with its path. Below them, the growth of $1 net of costs for 1/N, minimum variance and equal risk contribution, beside the four pre-registered Sharpe differences against 1/N, each 95% interval crossing zero." src="docs/img/dashboard.png">
 </picture>
 
 ## Headline results
@@ -123,15 +123,21 @@ the way.
 
 ## The dashboard
 
-An interactive view of the study in Streamlit,
-[live on Streamlit Community Cloud](https://portfolio-lab-demo.streamlit.app/), with five
-tabs: **Performance**, **Risk**, **Factors**, **Stress** and **About**.
+An interactive tear sheet of the study in Streamlit,
+[live on Streamlit Community Cloud](https://portfolio-lab-demo.streamlit.app/). The question and
+its answer head every tab:
 
-- **Registered results are fixed.** A strip above the tabs shows the four pre-registered
-  tests as they ran once on the holdout. It does not move with the controls.
-- **The rest is descriptive and live.** The currency view, strategies, months, trading cost
-  and benchmark drive the growth and drawdown charts, metrics and holdings, VaR backtests,
-  factor betas and stress windows.
+- **Overview:** key figures against 1/N, growth of $1, the registered result, and all 17
+  strategies by risk and return.
+- **Performance:** calendar years, monthly returns, drawdowns and the worst falls, rolling
+  volatility and Sharpe ratio, and every metric.
+- **Risk:** the four VaR models compared, their exceptions, and the Basel zone through time.
+- **Holdings, Factors, Stress:** the weights and how concentrated they are, factor betas with
+  their intervals, and the three crises and the shocks.
+
+**Registered results are fixed,** and marked as such. The rest is descriptive and follows the
+controls: the investor's currency, the strategies, the period and the trading cost. The settings
+are kept in the page's link, so a view can be shared.
 
 The data bundle is committed in `app/data/`, so the app downloads nothing. A host installs
 `app/requirements.txt` (exported from `uv.lock`) and needs Python 3.13 or later; on Streamlit
@@ -206,13 +212,13 @@ src/portfolio_lab/
   backtest/      walk-forward engine, benchmarks, luck benchmark
   risk/          VaR and ES, VaR backtests, factor regressions
   stress/        historical replays, hypothetical shocks
-  report/        metrics, Sharpe inference, figures
+  report/        metrics, tear-sheet tables, Sharpe inference, figures
   study.py       the pre-registered study as code
   robustness.py  the registered robustness checks
   dashboard.py   the dashboard's data bundle
   manifest.py    the results manifest (sources' SHA-256s, commit, versions)
   cli.py         the portfolio-lab command (reproduce, figures)
-app/             the Streamlit dashboard and its data bundle (app/data/)
+app/             the Streamlit dashboard: page, tabs, charts, fonts and data bundle (app/data/)
 docs/            the two-page research note (HTML and PDF) and the README's screenshots
 research/        PLAN.md (pre-registration), REPORT.md (holdout report), figures/, results/
 tests/           the pytest suite

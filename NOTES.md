@@ -2,6 +2,28 @@
 
 Running log of decisions, data quirks and findings. Newest first.
 
+## 2026-12-31: quality review, dashboard redesign
+
+- **Planted bugs:** 66 random one-character bugs in the financial core, each against its own
+  module's tests: 56 caught. Of the 10 left, 3 change no result; the other 7 sat at exact limits
+  and in error messages, and each now has a test that catches it.
+- **`certifi` 2026.11.20** (PYSEC-2026-4320). `pillow`'s advisories need version 13, which
+  Streamlit 1.65 does not allow yet; the app opens no image.
+- **The dashboard is laid out as a tear sheet** (owner's request: modern, complete, modelled on
+  well-known portfolio tools). No study number changed.
+  - New views, computed by `report/tearsheet.py` with hand-checked tests: key figures against
+    1/N, a risk and return map, calendar years, monthly returns, worst falls, trailing returns,
+    rolling risk, effective holdings, the Basel count through time, and the return histogram.
+  - One focus strategy across the tabs, period presets, and settings kept in the link. Only the
+    open tab is computed: under a second a tab locally, 405 MB at the peak (the floor is 690).
+  - IBM Plex Sans (SIL Open Font License) is served from `app/static/`. The palette is unchanged,
+    with a red-to-blue scale added for the monthly returns.
+  - `app/streamlit_app.py` is split: the page, `tabs.py`, `common.py` and `charts.py`.
+- **Fixed on the way:** the replay's caption said 5 bp though a replay has no costs; the crisis
+  dates showed a time; the shocks showed code names.
+- **Gotcha:** Streamlit draws nothing of a layered chart if one layer has no rows (a VaR chart of
+  months without an exception). `charts._layers` leaves such layers out.
+
 ## 2026-12-29: step 10, session 2 (audit corrections, PR 2)
 
 - **An audit of the whole project** reran every stage from fresh downloads. The French files

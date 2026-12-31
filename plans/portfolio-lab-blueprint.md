@@ -363,6 +363,8 @@ code; ML price prediction; paid data; scraping against terms; intraday data.
 
 ## Change log
 
+- 2026-12-31: **the dashboard redesigned** as a tear sheet, at the owner's request, after a quality
+  review; seven edge cases tested. Details in NOTES.md.
 - 2026-12-31: **step 10 done; `v1.0.0` released.** Details in NOTES.md.
 
 - 2026-12-29: **step 10 added** (four PRs after the acceptance criteria were met; details in
