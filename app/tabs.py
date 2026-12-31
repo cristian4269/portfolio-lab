@@ -143,7 +143,7 @@ def headline(c: Choice) -> None:
         + f" · {VIEW_NAMES[c.view]} · {c.start:%b %Y} to {c.end:%b %Y} · {c.cost:g} bp a side"
     )
     pct = percent(1)
-    with st.container(horizontal=True, key="figures"):
+    with st.container(horizontal=True, gap="xsmall", key="figures"):
         gap = grown.iloc[-1] - base_grown
         tile(
             "Value of $1",

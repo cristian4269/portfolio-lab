@@ -194,7 +194,7 @@ def forest(rows: pd.DataFrame, t: Theme) -> alt.LayerChart:
         axis=alt.Axis(labelLimit=0, ticks=False, domain=False, labelPadding=8),
     )
     axis = alt.Axis(  # signed ticks, and a plain 0 at the line every test is judged against
-        title="Sharpe ratio difference against 1/N",
+        title="Sharpe difference vs 1/N",
         labelExpr="datum.value == 0 ? '0' : format(datum.value, '+.1f')",
     )
     zero = alt.Chart(pd.DataFrame({"x": [0.0]})).mark_rule(color=t.axis, strokeWidth=1)
