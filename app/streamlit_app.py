@@ -44,7 +44,6 @@ STYLE = """
 <style>
 [data-testid="stMainBlockContainer"] { padding-top: 2.75rem; padding-bottom: 3rem; }
 .st-key-figures > div { flex: 1 1 8.5rem !important; min-width: 8.5rem !important; }
-.st-key-figures [data-testid="stMetric"] { padding-left: 0.7rem; padding-right: 0.6rem; }
 .st-key-figures [data-testid="stMetricValue"] { font-variant-numeric: proportional-nums; }
 [data-testid="stTabs"] [role="tab"] p { font-weight: 500; }
 </style>
