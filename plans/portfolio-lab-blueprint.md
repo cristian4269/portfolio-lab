@@ -328,7 +328,7 @@ Status: **done 2026-10-12** (PR A #13, merge commit f419674; PR B on branch `ste
 ---
 
 ## Step 10: polish for quant research and risk recruiters
-Status: **in progress** (plan `plans/step-10-polish-plan.md`, approved 2026-10-12; PR 1 #15, PR 2 #17 and PR 3 #18 merged; PR 4, the two-page note, then the `v1.0.0` release)
+Status: **done 2026-12-31** (plan `plans/step-10-polish-plan.md`, approved 2026-10-12; PR 1 #15, PR 2 #17, PR 3 #18, PR 4 #19; `v1.0.0` released on b8feeb7)
 
 ---
 
@@ -362,6 +362,8 @@ code; ML price prediction; paid data; scraping against terms; intraday data.
 | Scope creep | Serial steps, MVP path, explicit cut order |
 
 ## Change log
+
+- 2026-12-31: **step 10 done; `v1.0.0` released.** Details in NOTES.md.
 
 - 2026-12-29: **step 10 added** (four PRs after the acceptance criteria were met; details in
   NOTES.md). An audit the same day corrected four statements in the README and REPORT (#16).
